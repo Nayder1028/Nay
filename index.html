@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi niña preciosa</title>
+    <link rel="stylesheet" href="stylee.css" />
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            
+            --bg-fallback: #F9CB3A;
+            --bg-azul-claro: #dceeff;
+            --bg-azul-medio: #8ec2f5;
+            --bg-naranja-claro: #f5d8b8;
+            --bg-naranja-medio: #f7a668;
+            --bg-duracion: 5s; 
+
+            /* [COLORES DE TEXTO EN CONTRASTE] */
+            --texto-sobre-azul: #0d223f;
+            --texto-sobre-naranja: #3f1c0d;
+            --sombra-sobre-azul: 0 2px 12px rgba(255, 255, 255, 0.65);
+            --sombra-sobre-naranja: 0 2px 12px rgba(255, 236, 212, 0.7);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: system-ui, sans-serif;
+
+            /* Fondo nacarado con transición automática de azul a naranja */
+            background-color: var(--bg-fallback);
+            background-image:
+                radial-gradient(circle at 18% 22%, rgba(168, 216, 255, 0.92) 0%, rgba(110, 178, 245, 0.55) 34%, transparent 62%),
+                radial-gradient(circle at 82% 28%, rgba(255, 214, 170, 0.92) 0%, rgba(255, 175, 110, 0.55) 36%, transparent 65%),
+                radial-gradient(circle at 50% 82%, rgba(235, 248, 255, 0.85) 0%, rgba(160, 206, 248, 0.45) 42%, transparent 72%),
+                linear-gradient(135deg, var(--bg-azul-medio) 0%, var(--bg-azul-claro) 32%, var(--bg-naranja-claro) 66%, var(--bg-naranja-medio) 100%);
+            background-size: 220% 220%;
+            background-position: 0% 0%;
+            cursor: url(./cursor.svg), auto;
+            animation: fondoAzulANaranja var(--bg-duracion) ease-in-out forwards;
+        }
+
+        @keyframes fondoAzulANaranja {
+            0% {
+                background-position: 0% 0%;
+                filter: hue-rotate(0deg);
+            }
+            50% {
+                background-position: 50% 50%;
+            }
+            100% {
+                background-position: 100% 100%;
+                filter: hue-rotate(-14deg);
+            }
+        }
+
+        /* [ENCABEZADO: MOVER EN X/Y CON transform o top/left] */
+        .header-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            pointer-events: none;
+            margin-bottom: 18px;
+            /* Ejemplo: transform: translate(0px, -10px); */
+        }
+
+        .header-container h1,
+        .header-container h2 {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: aparecerContraste 1s ease forwards;
+        }
+
+        .header-container h1 {
+            margin: 8px 0 28px; /* Separación entre h1 y h2 */
+            animation-delay: 0.5s;
+        }
+
+        .header-container h2 {
+            margin: 28px 0 8px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes aparecerContraste {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+                color: var(--texto-sobre-azul);
+                text-shadow: var(--sombra-sobre-azul);
+            }
+            45% {
+                opacity: 1;
+                transform: translateY(0);
+                color: var(--texto-sobre-azul);
+                text-shadow: var(--sombra-sobre-azul);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                color: var(--texto-sobre-naranja);
+                text-shadow: var(--sombra-sobre-naranja);
+            }
+        }
+
+        /* [CONTENEDOR UNO AL LADO DE OTRO]
+           - Ajustar separación horizontal: gap
+           - Mover todo el conjunto en X/Y: transform: translate(X, Y) */
+        .personajes-fila {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 48px;
+            z-index: 10;
+        }
+
+        /* [TIGRESA: MOVER EN X/Y Y CAMBIAR TAMAÑO]
+           - Eje X / Eje Y: transform: translate(X, Y)
+           - Tamaño: height / max-height / width */
+        .tigresa {
+            width: auto;
+            height: 360px;
+            max-height: 58vh;
+            transform: translate(30px, 0px); /* <-- X, Y de la tigresa */
+            transition: transform 0.25s ease;
+        }
+
+        /* [BOTÓN CORALINE: MOVER EN X/Y Y CAMBIAR TAMAÑO]
+           - Eje X / Eje Y: margin / transform: translate(X, Y)
+           - Tamaño: width y height */
+        .boton-coraline {
+            position: relative;
+            width: 150px; /* <-- Ancho Coraline */
+            height: 150px; /* <-- Alto Coraline */
+            padding: 0;
+            border: 4px solid #2b6cb0; /* <-- Borde Coraline */
+            border-radius: 28px;
+            background: #141c29; /* <-- Fondo tarjeta Coraline */
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+            transform: translate(0px, 105px); /* <-- X, Y de Coraline */
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .boton-coraline:hover {
+            box-shadow: 0 24px 55px rgba(79, 163, 227, 0.28);
+        }
+
+        .tracker-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+        }
+
+        /* Zonas invisibles del tracker (3x3) */
+        .tracker-container > div[class^="tr-"] {
+            z-index: 4;
+            width: 100%;
+            height: 100%;
+        }
+
+        .coraline-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            transition: transform 0.25s ease;
+        }
+
+        .piezas-moviles {
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: transform 0.25s ease;
+        }
+
+        /* Reacción según la zona del cursor */
+        .tr-1:hover ~ .coraline-svg { transform: rotate3d(1, -1, 0, 10deg) scale(1.03); }
+        .tr-2:hover ~ .coraline-svg { transform: rotate3d(1, 0, 0, 10deg) scale(1.03); }
+        .tr-3:hover ~ .coraline-svg { transform: rotate3d(1, 1, 0, 10deg) scale(1.03); }
+        .tr-4:hover ~ .coraline-svg { transform: rotate3d(0, -1, 0, 10deg) scale(1.03); }
+        .tr-5:hover ~ .coraline-svg { transform: scale(1.05); }
+        .tr-6:hover ~ .coraline-svg { transform: rotate3d(0, 1, 0, 10deg) scale(1.03); }
+        .tr-7:hover ~ .coraline-svg { transform: rotate3d(-1, -1, 0, 10deg) scale(1.03); }
+        .tr-8:hover ~ .coraline-svg { transform: rotate3d(-1, 0, 0, 10deg) scale(1.03); }
+        .tr-9:hover ~ .coraline-svg { transform: rotate3d(-1, 1, 0, 10deg) scale(1.03); }
+
+        .tr-1:hover ~ .coraline-svg .piezas-moviles { transform: translate(-8px, -6px); }
+        .tr-2:hover ~ .coraline-svg .piezas-moviles { transform: translate(0px, -6px); }
+        .tr-3:hover ~ .coraline-svg .piezas-moviles { transform: translate(8px, -6px); }
+        .tr-4:hover ~ .coraline-svg .piezas-moviles { transform: translate(-8px, 0px); }
+        .tr-5:hover ~ .coraline-svg .piezas-moviles { transform: translate(0px, 0px); }
+        .tr-6:hover ~ .coraline-svg .piezas-moviles { transform: translate(8px, 0px); }
+        .tr-7:hover ~ .coraline-svg .piezas-moviles { transform: translate(-8px, 6px); }
+        .tr-8:hover ~ .coraline-svg .piezas-moviles { transform: translate(0px, 6px); }
+        .tr-9:hover ~ .coraline-svg .piezas-moviles { transform: translate(8px, 6px); }
+
+        /* [BOTÓN CONTINUAR: MOVER EN X/Y CON right/top/transform] */
+        .btn-continuar {
+            position: fixed;
+            right: 40px;
+            bottom: 50px;
+            padding: 15px 30px;
+            background-color: #e07320; /* <-- Color botón */
+            color: #ffffff;
+            border: 4px solid #3f1c0d;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            /**cursor: pointer;*/
+            transition: transform 0.2s, background-color 0.2s;
+            z-index: 20;
+        }
+
+        .btn-continuar:hover {
+            background-color: #af571d;
+            /*transform: scale(1.08);*/
+        }
+    </style>
+</head>
+
+<body>
+    <audio id="musica" src="musica/JVKE - golden hour.mp3" autoplay loop type="audio/mpeg"></audio>
+
+    <div class="header-container">
+        <h1>HOY ES TU DÍAAA!!!!</h1>
+        <h2>Y preparé esto pa ti mi chikistrikis :3</h2>
+    </div>
+
+    
+    <div class="personajes-fila">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 446.4 686.5" class="tigresa">
+            <title>Mi Tiguesita</title>
+            <ellipse cx="223" cy="638" rx="215" ry="28" fill="#3F1C0C" opacity="0.3"/>
+            
+            <path d="M340,590 C440,610 455,520 400,480" fill="none" stroke="#3f1c0d" stroke-width="48" stroke-linecap="round"/>
+            <path d="M340,590 C440,610 455,520 400,480" fill="none" stroke="#f28c28" stroke-width="30" stroke-linecap="round"/>
+            <path d="M400,579 L414,602 M425,540 L450,545" stroke="#3f1c0d" stroke-width="10" stroke-linecap="round"/>
+           
+            <path d="M223,240 C130,240 85,360 85,465 C85,560 115,630 165,632 C200,634 208,600 223,590 C238,600 246,634 281,632 C331,630 361,560 361,465 C361,360 316,240 223,240Z" fill="#f28c28" stroke="#3f1c0d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <ellipse cx="223" cy="445" rx="78" ry="105" fill="#fff1dc"/>
+            
+            <path d="M91,440 L135,455 L92,470Z M93,505 L133,525 L102,540Z M355,440 L311,455 L354,470Z M353,505 L313,525 L344,540Z" fill="#3f1c0d"/>
+            
+            <g fill="#f28c28" stroke="#3f1c0d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M130,320 C80,350 70,430 85,475 C100,510 150,500 150,465 L165,370"/>
+                <path d="M316,320 C366,350 376,430 361,475 C346,510 296,500 296,465 L281,370"/>
+            </g>
+            <path d="M105,478 v18 M128,478 v18 M318,478 v18 M341,478 v18" stroke="#3f1c0d" stroke-width="5" stroke-linecap="round"/>
+           
+            <g class="sigue" data-f="7">
+                <g fill="#f28c28" stroke="#3f1c0d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="55" r="50"/><circle cx="356" cy="55" r="50"/></g>
+                <g fill="#ffb6c1"><circle cx="93" cy="58" r="28"/><circle cx="353" cy="58" r="28"/></g>
+            </g>
+            
+            <ellipse cx="223" cy="165" rx="186" ry="145" fill="#f28c28" stroke="#3f1c0d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M200,23 L223,82 L246,23Z M160,30 L180,70 L185,25Z M286,30 L266,70 L261,25Z M39,150 L95,165 L39,183Z M47,205 L95,212 L60,237Z M407,150 L351,165 L407,183Z M399,205 L351,212 L386,237Z" fill="#3f1c0d"/>
+            
+            <g class="sigue" data-f="13">
+                <g fill="#3f1c0c"><ellipse cx="150" cy="140" rx="19" ry="23"/><ellipse cx="296" cy="140" rx="19" ry="23"/></g>
+                <g fill="#fff"><circle cx="143" cy="131" r="7"/><circle cx="289" cy="131" r="7"/><circle cx="157" cy="150" r="3"/><circle cx="303" cy="150" r="3"/></g>
+                <path d="M133,126 L112,114 M141,118 L129,99 M313,126 L334,114 M305,118 L317,99" stroke="#3f1c0d" stroke-width="7" stroke-linecap="round"/>
+            </g>
+            
+            <g fill="#ff8da1" opacity="0.6"><ellipse cx="103" cy="200" rx="24" ry="14"/><ellipse cx="343" cy="200" rx="24" ry="14"/></g>
+            <path d="M223,175 C270,160 325,195 310,245 C295,292 151,292 136,245 C121,195 176,160 223,175Z" fill="#fff1dc"/>
+            
+            <g class="sigue" data-f="18">
+                <path d="M200,196 Q223,184 246,196 Q240,218 223,222 Q206,218 200,196Z" fill="#e8647f" stroke="#3f1c0d" stroke-width="6" stroke-linejoin="round"/>
+                <path d="M223,222 V240 M188,238 Q205,262 223,240 Q241,262 258,238" fill="none" stroke="#3f1c0d" stroke-width="7" stroke-linecap="round"/>
+                <path d="M165,218 L95,210 M165,236 L100,250 M281,218 L351,210 M281,236 L346,250" stroke="#3f1c0d" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            
+            <g transform="translate(312,48) rotate(20) scale(1.25)" fill="#FFB6C1" stroke="#3f1c0d" stroke-width="6" stroke-linejoin="round">
+                <path d="M-6,8 L-22,44 L-2,34Z M6,8 L22,44 L2,34Z" fill="#FF8DA1"/>
+                <path d="M0,0 C-45,-35 -55,35 -5,6Z M0,0 C45,-35 55,35 5,6Z"/>
+                <rect x="-10" y="-9" width="20" height="19" rx="7"/>
+            </g>
+        </svg>
+
+        <button onclick="location.href='flor/'" class="boton-coraline" aria-label="Coraline">
+            <div class="tracker-container">
+                <div class="tr-1"></div><div class="tr-2"></div><div class="tr-3"></div>
+                <div class="tr-4"></div><div class="tr-5"></div><div class="tr-6"></div>
+                <div class="tr-7"></div><div class="tr-8"></div><div class="tr-9"></div>
+
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" class="coraline-svg">
+                    <g class="todo-coraline">
+                        
+                        <path d="M135,440 Q160,365 250,365 Q340,365 365,440 Z" fill="#F2C419" stroke="#1E2530" stroke-width="10" stroke-linejoin="round" />
+                        <path d="M210,368 L250,435 L290,368" fill="#1E2530" stroke="#1E2530" stroke-width="6" stroke-linejoin="round" />
+
+                       
+                        <path d="M125,245 C115,140 165,75 250,75 C335,75 385,140 375,245 C382,300 365,345 340,365 L160,365 C135,345 118,300 125,245 Z" fill="#1D4E89" stroke="#142338" stroke-width="10" />
+
+                       
+                        <circle cx="250" cy="245" r="118" fill="#F6D7C3" stroke="#1E2530" stroke-width="9" />
+
+                        <ellipse cx="132" cy="252" rx="14" ry="22" fill="#F6D7C3" stroke="#1E2530" stroke-width="8" />
+                        <ellipse cx="368" cy="252" rx="14" ry="22" fill="#F6D7C3" stroke="#1E2530" stroke-width="8" />
+
+                        
+                        <path d="M132,235 C132,125 182,82 250,82 C318,82 368,125 368,235 L345,280 L330,192 L292,208 L266,174 L245,212 L212,178 L182,216 L154,198 Z" fill="#2B6CB0" stroke="#142338" stroke-width="8" stroke-linejoin="round" />
+
+                        
+                        <g class="piezas-moviles">
+                            <g transform="translate(205, 250)">
+                                <circle cx="0" cy="0" r="28" fill="#141820" stroke="#0B0E14" stroke-width="5" />
+                                <circle cx="0" cy="0" r="20" fill="none" stroke="#364152" stroke-width="2.5" stroke-dasharray="5 4" />
+                                <circle cx="-8" cy="-8" r="4" fill="#0B0E14" />
+                                <circle cx="8" cy="-8" r="4" fill="#0B0E14" />
+                                <circle cx="-8" cy="8" r="4" fill="#0B0E14" />
+                                <circle cx="8" cy="8" r="4" fill="#0B0E14" />
+                                <path d="M-8,-8 L8,8 M8,-8 L-8,8 M-8,8 L8,-8" stroke="#4FA3E3" stroke-width="4.5" stroke-linecap="round" />
+                            </g>
+
+                            <g transform="translate(295, 250)">
+                                <circle cx="0" cy="0" r="28" fill="#141820" stroke="#0B0E14" stroke-width="5" />
+                                <circle cx="0" cy="0" r="20" fill="none" stroke="#364152" stroke-width="2.5" stroke-dasharray="5 4" />
+                                <circle cx="-8" cy="-8" r="4" fill="#0B0E14" />
+                                <circle cx="8" cy="-8" r="4" fill="#0B0E14" />
+                                <circle cx="-8" cy="8" r="4" fill="#0B0E14" />
+                                <circle cx="8" cy="8" r="4" fill="#0B0E14" />
+                                <path d="M-8,-8 L8,8 M8,-8 L-8,8 M-8,8 L8,-8" stroke="#4FA3E3" stroke-width="4.5" stroke-linecap="round" />
+                            </g>
+
+                            <path d="M245,274 Q250,286 257,282" fill="none" stroke="#1E2530" stroke-width="5" stroke-linecap="round" />
+                            <path d="M226,312 Q250,326 274,310" fill="none" stroke="#1E2530" stroke-width="6" stroke-linecap="round" />
+
+                            
+                            <g transform="translate(322, 165) rotate(22) scale(0.75)">
+                                <path d="M-15,10 L-25,40 L-5,30 Z" fill="#F2C419" stroke="#1E2530" stroke-width="5" />
+                                <path d="M15,10 L25,40 L5,30 Z" fill="#F2C419" stroke="#1E2530" stroke-width="5" />
+                                <path d="M0,0 C-35,-25 -45,25 -5,5 Z" fill="#F7DC6F" stroke="#1E2530" stroke-width="6" />
+                                <path d="M0,0 C35,-25 45,25 5,5 Z" fill="#F7DC6F" stroke="#1E2530" stroke-width="6" />
+                                <rect x="-8" y="-6" width="16" height="14" rx="5" fill="#F2C419" stroke="#1E2530" stroke-width="6" />
+                            </g>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+        </button>
+    </div>
+
+    <button onclick="location.href='hearts/'" class="btn-continuar">Continuar</button>
+
+    <script>
+        const audio = document.getElementById("musica");
+        const inicio = 48;
+
+        audio.addEventListener("loadedmetadata", () => {
+            audio.currentTime = inicio;
+            audio.volume = 0;
+        });
+
+        audio.addEventListener("canplay", () => {
+            audio.play().catch(() => {});
+
+            let volumen = 0;
+            const intervalo = setInterval(() => {
+                if (volumen < 1) {
+                    volumen += 0.05;
+                    audio.volume = Math.min(volumen, 1);
+                } else {
+                    clearInterval(intervalo);
+                    audio.muted = false;
+                    audio.volume = 0.5;
+                }
+            }, 100);
+        });
+
+       
+        const tigresa = document.querySelector(".tigresa");
+        const partes = tigresa.querySelectorAll(".sigue");
+        function seguir(e) {
+            const r = tigresa.getBoundingClientRect();
+            const dx = e.clientX - (r.left + r.width / 2);
+            const dy = e.clientY - (r.top + r.height * 0.27);
+            const dist = Math.hypot(dx, dy) || 1;
+            const fuerza = Math.min(dist / 250, 1);
+            partes.forEach(p => {
+                const f = Number(p.dataset.f) * fuerza;
+                p.setAttribute("transform", `translate(${dx / dist * f} ${dy / dist * f})`);
+            });
+        }
+        document.addEventListener("pointermove", seguir);
+        document.addEventListener("pointerdown", seguir);
+    </script>
+</body>
+</html>

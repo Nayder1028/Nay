@@ -1,0 +1,56 @@
+body::before, body::after, html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  transition: opacity 2.5s ease;   
+}
+
+body::before {
+  --ancho: clamp(84px, 19vw, 240px);   
+  top: 8vh;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20180%20420%27%20%3E%3Cpath%20d%3D%27M55%20168.0q-18%2040%200%2080t0%2090%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.8%27%20stroke-width%3D%271.5%27/%3E%3Cellipse%20cx%3D%2755%27%20cy%3D%27110%27%20rx%3D%2740%27%20ry%3D%2750.0%27%20fill%3D%27%23ff6b9d%27/%3E%3Cpath%20d%3D%27M55%20158.0l-7%2011h14z%27%20fill%3D%27%23ff6b9d%27/%3E%3Cellipse%20cx%3D%2739.0%27%20cy%3D%2788.0%27%20rx%3D%276.4%27%20ry%3D%2712.0%27%20fill%3D%27%23fff%27%20opacity%3D%27.55%27%20transform%3D%27rotate%2830%2039.0%2088.0%29%27/%3E%3Cpath%20d%3D%27M122%20120.5q-18%2040%200%2080t0%2090%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.8%27%20stroke-width%3D%271.5%27/%3E%3Cellipse%20cx%3D%27122%27%20cy%3D%2770%27%20rx%3D%2734%27%20ry%3D%2742.5%27%20fill%3D%27%23ffd166%27/%3E%3Cpath%20d%3D%27M122%20110.5l-7%2011h14z%27%20fill%3D%27%23ffd166%27/%3E%3Cellipse%20cx%3D%27108.4%27%20cy%3D%2751.3%27%20rx%3D%275.44%27%20ry%3D%2710.2%27%20fill%3D%27%23fff%27%20opacity%3D%27.55%27%20transform%3D%27rotate%2830%20108.4%2051.3%29%27/%3E%3Cpath%20d%3D%27M108%20233.0q-18%2040%200%2080t0%2090%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.8%27%20stroke-width%3D%271.5%27/%3E%3Cellipse%20cx%3D%27108%27%20cy%3D%27185%27%20rx%3D%2732%27%20ry%3D%2740.0%27%20fill%3D%27%23b28dff%27/%3E%3Cpath%20d%3D%27M108%20223.0l-7%2011h14z%27%20fill%3D%27%23b28dff%27/%3E%3Cellipse%20cx%3D%2795.2%27%20cy%3D%27167.4%27%20rx%3D%275.12%27%20ry%3D%279.6%27%20fill%3D%27%23fff%27%20opacity%3D%27.55%27%20transform%3D%27rotate%2830%2095.2%20167.4%29%27/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20180%20420%27%20%3E%3Cpath%20d%3D%27M125%20163.0q-18%2040%200%2080t0%2090%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.8%27%20stroke-width%3D%271.5%27/%3E%3Cellipse%20cx%3D%27125%27%20cy%3D%27105%27%20rx%3D%2740%27%20ry%3D%2750.0%27%20fill%3D%27%235ec8f2%27/%3E%3Cpath%20d%3D%27M125%20153.0l-7%2011h14z%27%20fill%3D%27%235ec8f2%27/%3E%3Cellipse%20cx%3D%27109.0%27%20cy%3D%2783.0%27%20rx%3D%276.4%27%20ry%3D%2712.0%27%20fill%3D%27%23fff%27%20opacity%3D%27.55%27%20transform%3D%27rotate%2830%20109.0%2083.0%29%27/%3E%3Cpath%20d%3D%27M58%20125.5q-18%2040%200%2080t0%2090%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.8%27%20stroke-width%3D%271.5%27/%3E%3Cellipse%20cx%3D%2758%27%20cy%3D%2775%27%20rx%3D%2734%27%20ry%3D%2742.5%27%20fill%3D%27%23ff9f68%27/%3E%3Cpath%20d%3D%27M58%20115.5l-7%2011h14z%27%20fill%3D%27%23ff9f68%27/%3E%3Cellipse%20cx%3D%2744.4%27%20cy%3D%2756.3%27%20rx%3D%275.44%27%20ry%3D%2710.2%27%20fill%3D%27%23fff%27%20opacity%3D%27.55%27%20transform%3D%27rotate%2830%2044.4%2056.3%29%27/%3E%3Cpath%20d%3D%27M72%20238.0q-18%2040%200%2080t0%2090%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.8%27%20stroke-width%3D%271.5%27/%3E%3Cellipse%20cx%3D%2772%27%20cy%3D%27190%27%20rx%3D%2732%27%20ry%3D%2740.0%27%20fill%3D%27%23ff6b9d%27/%3E%3Cpath%20d%3D%27M72%20228.0l-7%2011h14z%27%20fill%3D%27%23ff6b9d%27/%3E%3Cellipse%20cx%3D%2759.2%27%20cy%3D%27172.4%27%20rx%3D%275.12%27%20ry%3D%279.6%27%20fill%3D%27%23fff%27%20opacity%3D%27.55%27%20transform%3D%27rotate%2830%2059.2%20172.4%29%27/%3E%3C/svg%3E");
+  background-size: var(--ancho) auto;
+  background-position: left top, right top;
+  filter: brightness(calc(0.35 + var(--lightness, 50) * 0.013));
+  animation: deco-flotar 5s ease-in-out infinite alternate;
+}
+
+
+body::after {
+  --regalo: clamp(80px, 16vw, 180px);
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20240%2062%27%20%3E%3Cpath%20d%3D%27M0%206Q120%2046%20240%206%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M15%2011l30%203-17%2030z%27%20fill%3D%27%23ff6b9d%27/%3E%3Ccircle%20cx%3D%2749%27%20cy%3D%2715%27%20r%3D%273.5%27%20fill%3D%27%23fff3b0%27/%3E%3Cpath%20d%3D%27M55%2021l30%203-17%2030z%27%20fill%3D%27%23ffd166%27/%3E%3Ccircle%20cx%3D%2789%27%20cy%3D%2725%27%20r%3D%273.5%27%20fill%3D%27%23fff3b0%27/%3E%3Cpath%20d%3D%27M100%2026l30%203-17%2030z%27%20fill%3D%27%235ec8f2%27/%3E%3Ccircle%20cx%3D%27134%27%20cy%3D%2730%27%20r%3D%273.5%27%20fill%3D%27%23fff3b0%27/%3E%3Cpath%20d%3D%27M145%2025l30%203-17%2030z%27%20fill%3D%27%23b28dff%27/%3E%3Ccircle%20cx%3D%27179%27%20cy%3D%2729%27%20r%3D%273.5%27%20fill%3D%27%23fff3b0%27/%3E%3Cpath%20d%3D%27M190%2018l30%203-17%2030z%27%20fill%3D%27%23ff9f68%27/%3E%3Ccircle%20cx%3D%27224%27%20cy%3D%2722%27%20r%3D%273.5%27%20fill%3D%27%23fff3b0%27/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20150%20150%27%20%3E%3Cpath%20d%3D%27M10%2080h70v70h-70z%27%20fill%3D%27%23b28dff%27/%3E%3Cpath%20d%3D%27M6%2080h78v12h-78z%27%20fill%3D%27%23b28dff%27%20stroke%3D%27%23ffd166%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M40.0%2080h10v70h-10z%27%20fill%3D%27%23ffd166%27/%3E%3Cpath%20d%3D%27M45.0%2080c-30-28-22%208%200%200c22%208%2030-28%200%200%27%20fill%3D%27none%27%20stroke%3D%27%23ffd166%27%20stroke-width%3D%276%27/%3E%3Cpath%20d%3D%27M88%20108h46v42h-46z%27%20fill%3D%27%235ec8f2%27/%3E%3Cpath%20d%3D%27M84%20108h54v12h-54z%27%20fill%3D%27%235ec8f2%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M106.0%20108h10v42h-10z%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M111.0%20108c-30-28-22%208%200%200c22%208%2030-28%200%200%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%276%27/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20150%20150%27%20%3E%3Cpath%20d%3D%27M20%20108h46v42h-46z%27%20fill%3D%27%23ffd166%27/%3E%3Cpath%20d%3D%27M16%20108h54v12h-54z%27%20fill%3D%27%23ffd166%27%20stroke%3D%27%23ff6b9d%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M38.0%20108h10v42h-10z%27%20fill%3D%27%23ff6b9d%27/%3E%3Cpath%20d%3D%27M43.0%20108c-30-28-22%208%200%200c22%208%2030-28%200%200%27%20fill%3D%27none%27%20stroke%3D%27%23ff6b9d%27%20stroke-width%3D%276%27/%3E%3Cpath%20d%3D%27M74%2078h66v72h-66z%27%20fill%3D%27%23ff6b9d%27/%3E%3Cpath%20d%3D%27M70%2078h74v12h-74z%27%20fill%3D%27%23ff6b9d%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M102.0%2078h10v72h-10z%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M107.0%2078c-30-28-22%208%200%200c22%208%2030-28%200%200%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%276%27/%3E%3C/svg%3E");
+  background-repeat: repeat-x, no-repeat, no-repeat;
+  background-size: 240px 62px, var(--regalo), var(--regalo);
+  background-position: top left, bottom left, bottom right;
+  filter: brightness(calc(0.45 + var(--lightness, 50) * 0.011))
+          drop-shadow(0 0 calc(var(--flame, 0) * 9px) #ffd166);
+}
+
+
+html::before {
+  z-index: 1;
+  opacity: .55;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20200%27%20%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2730%27%20r%3D%273%27%20fill%3D%27%23ff6b9d%27/%3E%3Crect%20x%3D%2790%27%20y%3D%2715%27%20width%3D%275%27%20height%3D%2710%27%20rx%3D%272%27%20fill%3D%27%23ffd166%27%20transform%3D%27rotate%2847%2090%2015%29%27/%3E%3Crect%20x%3D%27160%27%20y%3D%2755%27%20width%3D%275%27%20height%3D%2710%27%20rx%3D%272%27%20fill%3D%27%235ec8f2%27%20transform%3D%27rotate%2894%20160%2055%29%27/%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%27110%27%20r%3D%273%27%20fill%3D%27%23b28dff%27/%3E%3Crect%20x%3D%27125%27%20y%3D%27100%27%20width%3D%275%27%20height%3D%2710%27%20rx%3D%272%27%20fill%3D%27%23ff9f68%27%20transform%3D%27rotate%28188%20125%20100%29%27/%3E%3Crect%20x%3D%27180%27%20y%3D%27150%27%20width%3D%275%27%20height%3D%2710%27%20rx%3D%272%27%20fill%3D%27%23ff6b9d%27%20transform%3D%27rotate%28235%20180%20150%29%27/%3E%3Ccircle%20cx%3D%2770%27%20cy%3D%27180%27%20r%3D%273%27%20fill%3D%27%23ffd166%27/%3E%3Crect%20x%3D%27140%27%20y%3D%27190%27%20width%3D%275%27%20height%3D%2710%27%20rx%3D%272%27%20fill%3D%27%235ec8f2%27%20transform%3D%27rotate%28329%20140%20190%29%27/%3E%3Crect%20x%3D%2715%27%20y%3D%27170%27%20width%3D%275%27%20height%3D%2710%27%20rx%3D%272%27%20fill%3D%27%23b28dff%27%20transform%3D%27rotate%28376%2015%20170%29%27/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 260px 260px;
+  animation: deco-confeti 14s linear infinite;
+}
+
+html:has(.typing-message.show)::before,
+html:has(.typing-message.show) body::before,
+html:has(.typing-message.show) body::after,
+
+html.sin-adornos::before,
+html.sin-adornos body::before,
+html.sin-adornos body::after {
+  opacity: 0;
+}
+
+@keyframes deco-flotar { to { transform: translateY(-22px); } }
+@keyframes deco-confeti { to { background-position: 0 260px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, html::before { animation: none; }
+}

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flor Hermosa como mi esposa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <button onclick="location.href='../index.html'"class="btn-continuar" >Regresar</button>
+   <audio id="musica" src="../musica/Coraline.mp3"  autoplay loop type="audio/mpeg"></audio>
+
+</head>
+<body>
+   
+    <div id="page-flower" class="page active">
+        <div class="container">
+            <div class="instruction">Presiona la flor</div>
+            <div class="flower" onclick="showMessage()">
+                <div class="petal petal1"></div>
+                <div class="petal petal2"></div>
+                <div class="petal petal3"></div>
+                <div class="petal petal4"></div>
+                <div class="petal petal5"></div>
+                <div class="petal petal6"></div>
+                <div class="petal petal7"></div>
+                <div class="petal petal8"></div>
+                <div class="center"></div>
+            </div>
+            <div id="loading" class="loading">
+                <div class="loading-text">Carganding...</div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="page-message" class="page">
+        <div class="mensaje-container">
+            <div class="sparkles" id="sparkles"></div>
+            <div class="content">
+                <h1 id="typing-text" class="typing-text"></h1>
+                <span class="cursor" id="cursor">|</span>
+            </div>
+            <button class="back-btn" onclick="showLovePage()">← Recuerda Corazón..</button>
+        </div>
+    </div>
+
+    
+    <div id="page-love" class="page">
+        <div class="love-container" >
+            <div class="coraline-love-scene" aria-hidden="true">
+  <div class="coraline-moon"></div>
+
+ <svg class="coraline-trees" viewBox="0 0 1440 900" preserveAspectRatio="none">
+  <path d="
+    M 0 900
+    L 0 740
+    Q 58 630 84 495
+    L 6 320 L 92 452
+    Q 96 355 78 255
+    L 26 156 L 87 228 L 72 118 L 106 238
+    Q 120 325 124 415
+    L 228 228 L 178 342 L 274 282 L 166 378
+    L 132 495
+    Q 142 585 168 665
+    L 296 518 L 222 628 L 328 575 L 198 675
+    Q 176 765 215 900
+    L 158 900 Q 134 845 122 818 Q 92 860 64 900 Z
+  "/>
+
+  <path d="
+    M 248 900
+    Q 274 805 282 695
+    L 194 552 L 266 622 L 254 512 L 292 648
+    L 392 496 L 324 615 L 418 564 L 318 655
+    Q 304 755 318 900
+    L 288 900 Q 282 855 276 832 Q 268 868 262 900 Z
+  "/>
+
+  <path d="
+    M 1440 900
+    L 1440 735
+    Q 1384 625 1354 490
+    L 1434 308 L 1346 446
+    Q 1342 348 1362 246
+    L 1412 144 L 1352 218 L 1368 106 L 1332 230
+    Q 1318 322 1314 412
+    L 1206 220 L 1258 338 L 1162 278 L 1270 376
+    L 1306 492
+    Q 1296 584 1268 666
+    L 1138 515 L 1214 628 L 1106 574 L 1238 676
+    Q 1262 766 1222 900
+    L 1280 900 Q 1304 844 1316 816 Q 1346 858 1376 900 Z
+  "/>
+
+  <path d="
+    M 1192 900
+    Q 1166 805 1158 695
+    L 1246 552 L 1174 622 L 1186 512 L 1148 648
+    L 1048 496 L 1116 615 L 1022 564 L 1122 655
+    Q 1136 755 1122 900
+    L 1152 900 Q 1158 855 1164 832 Q 1172 868 1178 900 Z
+  "/>
+</svg>
+
+  
+  <svg class="coraline-bat bat-1" viewBox="0 0 120 50">
+    <path d="M60 22 C44 10 24 12 4 28 C18 28 24 34 26 42 C36 35 44 36 50 44 L60 32 L70 44 C76 36 84 35 94 42 C96 34 102 28 116 28 C96 12 76 10 60 22 Z"/>
+  </svg>
+  <svg class="coraline-bat bat-2" viewBox="0 0 120 50">
+    <path d="M60 22 C44 10 24 12 4 28 C18 28 24 34 26 42 C36 35 44 36 50 44 L60 32 L70 44 C76 36 84 35 94 42 C96 34 102 28 116 28 C96 12 76 10 60 22 Z"/>
+  </svg>
+  <svg class="coraline-bat bat-3" viewBox="0 0 120 50">
+    <path d="M60 22 C44 10 24 12 4 28 C18 28 24 34 26 42 C36 35 44 36 50 44 L60 32 L70 44 C76 36 84 35 94 42 C96 34 102 28 116 28 C96 12 76 10 60 22 Z"/>
+  </svg>
+
+  
+  <div class="button-eye eye-1"></div>
+  <div class="button-eye eye-2"></div>
+  <div class="button-eye eye-3"></div>
+  <div class="button-eye eye-4"></div>
+
+  <div class="coraline-fog"></div>
+</div>
+            <div class="love-content">
+                <h1 id="love-typing-text" class="love-text"></h1>
+                <span class="love-cursor" id="love-cursor">|</span>
+                <svg class="heart-svg" width="100" height="100" viewBox="0 0 100 100">
+                    <path button onclick="location.href='../index.html'" id="heart-path" class="heart-path" d="M50,85 C20,65 5,40 5,25 C5,15 15,5 25,5 C35,5 45,15 50,25 C55,15 65,5 75,5 C85,5 95,15 95,25 C95,40 80,65 50,85 Z" ></path></button>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+  
+const audio = document.getElementById("musica");
+  const inicio = 5;
+  audio.addEventListener("loadedmetadata", () => {
+    audio.currentTime = inicio;
+    audio.volume = 0;
+  });
+
+  audio.addEventListener("canplay", () => {
+    audio.play().catch(() => {}); 
+
+    let volumen = 0;
+    const intervalo = setInterval(() => {
+      if (volumen < 1) {
+        volumen += 0.05;
+        audio.volume = volumen;
+      } else {
+        clearInterval(intervalo);
+        audio.muted = false; 
+      }
+    }, 100);
+  });
+</script>
+</body>
+</html>
+<script>
+  (() => {
+    const escena = document.querySelector('.coraline-love-scene');
+    const ojos = Array.from(document.querySelectorAll('.button-eye'));
+    if (!escena || !ojos.length) return;
+
+    const RADIO_HUIDA = 155;
+    const FUERZA_MAX = 140;
+    const MARGEN = 24;
+
+    const estado = ojos.map((el) => ({
+      el,
+      x: 0,
+      y: 0,
+      vx: 0,
+      vy: 0,
+      rot: 0
+    }));
+
+    let puntero = { x: null, y: null, activo: false };
+
+    function actualizarPuntero(e) {
+      const point = e.touches ? e.touches[0] : e;
+      if (!point) return;
+      puntero.x = point.clientX;
+      puntero.y = point.clientY;
+      puntero.activo = true;
+    }
+
+    document.addEventListener('pointermove', actualizarPuntero, { passive: true });
+    document.addEventListener('pointerdown', actualizarPuntero, { passive: true });
+    document.addEventListener('touchstart', actualizarPuntero, { passive: true });
+    document.addEventListener('touchmove', actualizarPuntero, { passive: true });
+    document.addEventListener('pointerleave', () => { puntero.activo = false; });
+
+    function tick() {
+      const rectEscena = escena.getBoundingClientRect();
+
+      for (const item of estado) {
+        const rectActual = item.el.getBoundingClientRect();
+        const baseCenterX = rectActual.left - item.x + rectActual.width / 2;
+        const baseCenterY = rectActual.top - item.y + rectActual.height / 2;
+
+        let targetX = 0;
+        let targetY = 0;
+
+        if (puntero.activo && puntero.x !== null) {
+          const dx = baseCenterX - puntero.x;
+          const dy = baseCenterY - puntero.y;
+          const dist = Math.hypot(dx, dy) || 0.001;
+
+          if (dist < RADIO_HUIDA) {
+            const factor = (1 - dist / RADIO_HUIDA) ** 1.4;
+            targetX = (dx / dist) * FUERZA_MAX * factor;
+            targetY = (dy / dist) * FUERZA_MAX * factor;
+          }
+        }
+
+        const minX = rectEscena.left + MARGEN - (baseCenterX - rectActual.width / 2);
+        const maxX = rectEscena.right - MARGEN - (baseCenterX + rectActual.width / 2);
+        const minY = rectEscena.top + MARGEN - (baseCenterY - rectActual.height / 2);
+        const maxY = rectEscena.bottom - MARGEN - (baseCenterY + rectActual.height / 2);
+
+        targetX = Math.max(minX, Math.min(maxX, targetX));
+        targetY = Math.max(minY, Math.min(maxY, targetY));
+
+        item.vx = (item.vx + (targetX - item.x) * 0.22) * 0.72;
+        item.vy = (item.vy + (targetY - item.y) * 0.22) * 0.72;
+        item.x += item.vx;
+        item.y += item.vy;
+        item.rot = item.vx * 0.35;
+
+        item.el.style.setProperty('--flee-x', `${item.x.toFixed(1)}px`);
+        item.el.style.setProperty('--flee-y', `${item.y.toFixed(1)}px`);
+        item.el.style.setProperty('--flee-rot', `${item.rot.toFixed(1)}deg`);
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+  })();
+</script>

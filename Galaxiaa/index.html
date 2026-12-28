@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  
+  <title>Mi Universo</title>
+ 
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;600&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+   <audio id="musica" src="../musica/EspacioSideral.mp3" autoplay loop type="audio/mpeg"></audio>
+  <div id="universo" aria-hidden="true">
+    <img id="cielo"     src="cielo.webp"     alt="">
+    <img id="galaxia"   src="galaxia.webp"   alt="">
+    <img id="estrellas" src="estrellas.webp" alt="">
+  </div>
+  
+  <canvas id="polvo" aria-hidden="true"></canvas>
+  
+  <div id="velo"></div>
+
+ 
+  <section class="mensaje" data-segundos="8">
+    
+    <h1>Nayerly</h1>
+    <p>Hoy celebro el día en que el universo decidió hacerme el regalo más bonito: tú.</p>
+  </section>
+
+  
+  <section class="mensaje" data-segundos="12">
+    <h2>Tú eres mi universo...</h2>
+    <p>De todo lo que existe allá arriba y aquí abajo, mi lugar favorito es donde estás tú.</p>
+    <p>Contigo hasta los días más oscuros se llenan de estrellas.</p>
+  </section>
+
+  
+  <section class="mensaje" data-segundos="14">
+    <div class="esfera"><i></i></div>
+    <h2>Nuestra Galaxia en una esfera...</h2>
+    <p>Me regalaste una esfera con una galaxia dentro, igual a la que el Hubble guarda para el 28 de diciembre, tu día.</p>
+    <p>Sin saberlo, pusiste tu cielo en mis manos.</p>
+  </section>
+
+  
+  <section class="mensaje" data-segundos="16">
+    <h2>Datitos Ñoños...</h2>
+    <p>Se llama UGC 9391, es lo que has estado viendo de fondo y vive en la constelación del Dragón, a 130 millones de años luz, contiene estrellas Cefeidas y la supernova tipo Ia SN 2003du</p>
+    <p>La luz que ves salió de allí cuando en la Tierra aún había dinosaurios. Viajó muchísimo para llegar hasta tu cumpleaños.</p>
+    <p>Sus estrellas ayudaron a medir cómo crece el universo. Lo que siento por ti no sé medirlo, solo sé que crece cada día.</p>
+    <small> </small>
+  </section>
+
+  <a id="continuar" href="../carta/">Continuar</a>
+  <script src="script.js"></script>
+  <script>
+    // Los celulares bloquean el sonido automático: la música empieza al primer toque
+    addEventListener("pointerup", () => document.getElementById("musica").play(), { once: true });
+  </script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Espoza</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+    body { margin: 0; padding: 0; background: #000; overflow: hidden; height: 100vh; height: 100dvh; }
+
+    .hearts-container { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+
+    .center-text {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(86vw, 760px);
+      color: #fff; font-family: Arial, sans-serif; font-size: 2.5rem;
+      text-align: center; z-index: 2; font-weight: bold;
+      text-shadow: 0 2px 8px #000, 0 0 18px #000;
+      pointer-events: none;
+    }
+
+    .heart { position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer; will-change: transform, opacity; }
+    .heart-shape { position: absolute; inset: 0; background: inherit; transform: rotate(-45deg); }
+    .heart-shape::before, .heart-shape::after {
+      content: ""; position: absolute; width: 100%; height: 100%; background: inherit; border-radius: 50%;
+    }
+    .heart-shape::before { top: -50%; left: 0; }
+    .heart-shape::after { left: 50%; top: 0; }
+
+    .cursor { display: inline-block; width: 1ch; animation: blink 1s steps(1) infinite; color: #fff; }
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+    .love-big { display: inline-block; font-size: 1.35em; transition: font-size 0.4s; }
+
+    @media (max-width: 600px) {
+      .center-text { font-size: 1.7rem; }
+      .btn-continuar {
+        position: fixed; right: auto; left: 50%; top: auto;
+        bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%);
+      }
+    }
+    </style>
+    <script>
+    window.addEventListener("load", () => {
+        setTimeout(() => {
+            document.querySelector(".btn-continuar").classList.add("mostrar");
+        }, 15000);
+    });
+    </script>
+</head>
+<body>
+  <button onclick="location.href='../Galaxiaa/'" class="btn-continuar">Continuar</button>
+  <audio id="musica" src="../musica/TanEnamorados.mp3" autoplay loop type="audio/mpeg"></audio>
+  <div class="hearts-container"></div>
+  <div class="center-text" id="typewriter"></div>
+
+  <script>
+  const colors = ["#ff1493", "#ff3fa6", "#ff69b4", "#e75480", "#ff4f81",
+                  "#d72660", "#ff2d7a", "#ff5fa2", "#ff0080", "#ff85c0"];
+  const randomBetween = (a, b) => a + Math.random() * (b - a);
+  const isMobile = () => window.innerWidth <= 600;
+
+  const CANTIDAD = isMobile() ? 75 : 180;
+  const VELOCIDAD_ORBITA = 1.1;
+  const TIEMPO_EN_ORBITA = [7, 12];
+  const APLASTADO = 0.34;
+
+  const contenedor = document.querySelector(".hearts-container");
+  const hearts = [];
+
+  const SUBE = 0, ENTRA = 1, ORBITA = 2, DISPERSA = 3;
+
+  function reiniciar(h, espera) {
+    h.estado = SUBE;
+    h.t = -espera;
+    h.x0 = randomBetween(0, innerWidth);
+    h.y = innerHeight + 60;
+    h.vel = randomBetween(0.22, 0.4) * innerHeight;
+    h.fase = randomBetween(0, 6.28);
+    h.orbita = Math.floor(randomBetween(0, 3));
+    h.radio = randomBetween(0.93, 1.05);
+    h.duracion = randomBetween(...TIEMPO_EN_ORBITA);
+    h.el.style.opacity = 0;
+  }
+
+  function createHeart(i) {
+    const el = document.createElement("div");
+    el.className = "heart";
+    const size = randomBetween(12, isMobile() ? 24 : 34);
+    el.style.width = `${size}px`;
+    el.style.height = `${size * 0.9}px`;
+    const shape = document.createElement("div");
+    shape.className = "heart-shape";
+    shape.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.appendChild(shape);
+    contenedor.appendChild(el);
+
+    const h = { el, size, x: 0, hover: 1 };
+    reiniciar(h, i * 0.07);
+    el.addEventListener("mouseenter", () => h.hover = 1.5);
+    el.addEventListener("mouseleave", () => h.hover = 1);
+    el.addEventListener("pointerdown", () => dispersar(h, 3));
+    hearts.push(h);
+  }
+
+  function puntoOrbita(h) {
+    const giro = [0, Math.PI / 3, -Math.PI / 3][h.orbita]
+               + (innerHeight > innerWidth ? Math.PI / 2 : 0);
+    const u = Math.cos(h.angulo) * h.radio;
+    const v = Math.sin(h.angulo) * h.radio * APLASTADO;
+    return {
+      x: innerWidth / 2 + (u * Math.cos(giro) - v * Math.sin(giro)) * innerWidth * 0.45,
+      y: innerHeight / 2 + (u * Math.sin(giro) + v * Math.cos(giro)) * innerHeight * 0.42,
+      z: Math.sin(h.angulo)
+    };
+  }
+
+  function dispersar(h, fuerza = 1) {
+    if (h.estado === DISPERSA) return;
+    const a = Math.atan2(h.y - innerHeight / 2, h.x - innerWidth / 2) + randomBetween(-0.6, 0.6);
+    const v = randomBetween(50, 130) * fuerza;
+    h.vx = Math.cos(a) * v;
+    h.vy = Math.sin(a) * v;
+    h.estado = DISPERSA;
+    h.t = 0;
+  }
+
+  let antes = performance.now();
+  function animar(ahora) {
+    const dt = Math.min((ahora - antes) / 1000, 0.05);
+    antes = ahora;
+
+    for (const h of hearts) {
+      h.t += dt;
+      if (h.t < 0) continue;
+      let escala = 1, opacidad = 0.85;
+
+      if (h.estado === SUBE) {
+        h.y -= h.vel * dt;
+        h.x = h.x0 + Math.sin(h.t * 2 + h.fase) * 30;
+        if (h.y <= 10) {
+          h.estado = ENTRA;
+          h.t = 0;
+          h.desde = { x: h.x, y: h.y };
+          h.angulo = randomBetween(0, 6.28);
+        }
+      } else if (h.estado === ENTRA || h.estado === ORBITA) {
+        h.angulo += VELOCIDAD_ORBITA * dt;
+        const p = puntoOrbita(h);
+        escala = 0.95 + p.z * 0.3;
+        opacidad = 0.7 + p.z * 0.25;
+        if (h.estado === ENTRA) {
+          const k = Math.min(h.t / 1.8, 1), s = k * k * (3 - 2 * k);
+          h.x = h.desde.x + (p.x - h.desde.x) * s;
+          h.y = h.desde.y + (p.y - h.desde.y) * s;
+          if (k === 1) { h.estado = ORBITA; h.t = 0; }
+        } else {
+          h.x = p.x;
+          h.y = p.y;
+          if (h.t > h.duracion) dispersar(h);
+        }
+      } else {
+        h.x += h.vx * dt;
+        h.y += h.vy * dt;
+        opacidad = 0.85 * (1 - h.t / 3.5);
+        if (h.t > 3.5) { reiniciar(h, randomBetween(0, 1.5)); continue; }
+      }
+
+      h.el.style.opacity = opacidad;
+      h.el.style.transform =
+        `translate3d(${h.x - h.size / 2}px, ${h.y - h.size / 2}px, 0) scale(${escala * h.hover})`;
+    }
+    requestAnimationFrame(animar);
+  }
+
+  for (let i = 0; i < CANTIDAD; i++) createHeart(i);
+  requestAnimationFrame(animar);
+
+  function typeWriterEffect(element, lines, speed = 70, lineDelay = 600) {
+    let line = 0, char = 0;
+    function type() {
+      if (line < lines.length) {
+        if (char <= lines[line].length) {
+          element.innerHTML =
+            lines.slice(0, line).join("<br>") +
+            (line > 0 ? "<br>" : "") +
+            lines[line].slice(0, char) + '<span class="cursor">|</span>';
+          char++;
+          setTimeout(type, speed);
+        } else {
+          char = 0;
+          line++;
+          setTimeout(type, lineDelay);
+        }
+      } else {
+        element.innerHTML = lines[0] + '<br><span class="love-big">' + lines[1] + "</span>";
+      }
+    }
+    type();
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    typeWriterEffect(document.getElementById("typewriter"), [
+      "No sé en qué momento empezaste a ocupar tanto espacio en mis pensamientos… pero ya no quiero que te vayas de ahí",
+      "Conocerte fue mi Suerte <3"
+    ]);
+  });
+  </script>
+
+  <script>
+  const audio = document.getElementById("musica");
+  const inicio = 49;
+
+  audio.addEventListener("loadedmetadata", () => {
+    audio.currentTime = inicio;
+    audio.volume = 0;
+    let volumen = 0;
+    const intervalo = setInterval(() => {
+      if (volumen < 1) {
+        volumen += 0.05;
+        audio.volume = Math.min(volumen, 1);
+      } else {
+        clearInterval(intervalo);
+        audio.muted = false;
+      }
+    }, 100);
+  });
+  
+  </script>
+</body>
+</html>

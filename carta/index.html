@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pa Tiguesita preciosa</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <audio id="musica" src="../musica/animals.mp3" type="audio/mpeg"></audio>
+
+    <style>
+       
+        #letterPaper {
+            position: relative;
+            overflow-y: auto;
+            background-color: #fbf5ea;
+            background-image:
+                radial-gradient(rgba(120, 86, 52, 0.08) 1px, transparent 0),
+                radial-gradient(rgba(90, 62, 36, 0.06) 1px, transparent 0),
+                linear-gradient(180deg, rgba(255, 252, 245, 0.65), rgba(235, 218, 192, 0.45));
+            background-size: 18px 18px, 29px 29px, 100% 100%;
+            background-position: 0 0, 11px 17px, 0 0;
+            box-shadow:
+                inset 0 0 28px rgba(122, 84, 46, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 0.7),
+                0 18px 45px rgba(0, 0, 0, 0.25);
+        }
+
+        
+        #letterPaper::before {
+            content: "";
+            position: sticky;
+            top: 0;
+            left: 0;
+            display: block;
+            width: 100%;
+            height: 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        #letterPaper::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.14;
+            mix-blend-mode: multiply;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        #letterBody,
+        .letter-header {
+            position: relative;
+            z-index: 3;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        document.addEventListener("click", () => {
+            const audio = document.querySelector("audio");
+            if (!audio) return;
+            audio.volume = 0.3;
+            audio.muted = false;
+            audio.play().catch(() => {});
+        });
+    </script>
+
+    
+    <div id="notification" class="notification">
+        <div class="notification-content">
+            <div class="notification-icon">✉️</div>
+            <div class="notification-text">
+                <p class="notification-title">Me recuerdas? UwU</p>
+                <p class="notification-subtitle">Ojea la carta mi amor..</p>
+            </div>
+            <div class="notification-close">&times;</div>
+        </div>
+    </div>
+
+    
+    <div class="letter-container">
+        <div class="letter-image" id="letterContainer">
+            <div class="animated-mail">
+                <div class="back-fold"></div>
+                <div class="letter">
+                    <div class="letter-border"></div>
+                    <div class="letter-title"></div>
+                    <div class="letter-context"></div>
+                    <div class="letter-stamp">
+                        <div class="letter-stamp-inner"></div>
+                    </div>
+                </div>
+                <div class="top-fold"></div>
+                <div class="body"></div>
+                <div class="left-fold"></div>
+            </div>
+            <div class="shadow"></div>
+        </div>
+        <div class="instruction-text"></div>
+    </div>
+
+  
+    <div id="letterModal" class="modal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div class="letter-paper" id="letterPaper">
+                <div class="letter-header">
+                    <h1 id="letterTitle">Feliz Cumpleaños mi Princesa</h1>
+                    <div class="letter-date" id="letterDate">28 de Diciembre, 2026</div>
+                </div>
+                <div class="letter-body" id="letterBody">
+                    <p class="greeting" id="greeting"></p>
+                    <p id="paragraph1"></p>
+                    <p id="paragraph2"></p>
+                    <p id="paragraph3"></p>
+                    <p id="paragraph4"></p>
+                    <p class="signature" id="signature1"></p>
+                    <p class="signature-name" id="signature2"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="loveMessage" class="love-message">
+        <p id="loveText"></p>
+    </div>
+
+    <script>
+        const letterOrder = [
+            "greeting",
+            "paragraph1",
+            "paragraph2",
+            "paragraph3",
+            "paragraph4",
+            "signature1",
+            "signature2"
+        ];
+
+        const letterTexts = {
+            greeting: "Querida Tiguesita ❤️,",
+            paragraph1: "Feeliz cumpleaños Mi Turroncito, Mi panelita, Mi Sol, Mi motor, Mi piñoncito, Mi Señora y Esposa… hoy celebro no solo el día en que naciste, sino el regalo tan grande que es tenerte en mi vida. No sabes cuánto agradezco que existas, que seas tú, con esa forma tan única de hacerme feliz incluso en los días más simples.",
+            paragraph2: "Eres mi lugar seguro, mi calma, mi alegría diaria. Me encanta todo de ti, desde lo más dulce hasta esas cositas tuyas que me enamoran cada día más JUAS JUAS que comienza con Car y termina con Acter, Con usted aprendí que el amor se siente bonito, se siente tranquilo… se siente como hogar.",
+            paragraph3: "Quiero que hoy, incluso si estás sola por momentos, recuerdes que nunca lo estás realmente. Porque aquí estoy yo, pensándote, queriéndote, eligiéndote siempre. Eres lo mejor que me ha pasado, y no cambiaría nada de lo que nos llevó hasta aquí, mi bbsauria.",
+            paragraph4: "Y Gracias por ser tú, por ser mi todo, por dejarme amarte y gracias por soportarme a pesar de mis defectos. Hoy y siempre, voy a estar para ti, Mi Loba... Feliz Cumpleaños, amor de mi vida",
+            signature1: "Con mucho amor, cariño y sentimiento,",
+            signature2: "Tu lobo domesticado... And. Vélez"
+        };
+
+        const letterSpeeds = {
+            greeting: 40,
+            paragraph1: 25,
+            paragraph2: 25,
+            paragraph3: 25,
+            paragraph4: 25,
+            signature1: 35,
+            signature2: 35
+        };
+
+        const letterPauses = {
+            greeting: 500,
+            paragraph1: 300,
+            paragraph2: 300,
+            paragraph3: 300,
+            paragraph4: 500,
+            signature1: 200,
+            signature2: 0
+        };
+
+        const loveMessageText = "Te amo, hoy, siempre, infinitamente";
+
+       
+        const typingState = {
+            sessionId: 0,
+            isOpen: false,
+            isTyping: false,
+            isClosing: false,
+            completed: false,
+            sectionIndex: 0,
+            charIndex: 0,
+            openTimer: null,
+            startTypingTimer: null,
+            pauseTimer: null,
+            activeInterval: null,
+            activeResolve: null,
+            loveTimeout: null
+        };
+
+        function clearTypingTimers(resolvePending = false) {
+            if (typingState.openTimer) {
+                clearTimeout(typingState.openTimer);
+                typingState.openTimer = null;
+            }
+            if (typingState.startTypingTimer) {
+                clearTimeout(typingState.startTypingTimer);
+                typingState.startTypingTimer = null;
+            }
+            if (typingState.pauseTimer) {
+                clearTimeout(typingState.pauseTimer);
+                typingState.pauseTimer = null;
+            }
+            if (typingState.activeInterval) {
+                clearInterval(typingState.activeInterval);
+                typingState.activeInterval = null;
+            }
+            if (resolvePending && typingState.activeResolve) {
+                const resolve = typingState.activeResolve;
+                typingState.activeResolve = null;
+                resolve();
+            }
+        }
+
+        function syncLetterDomToState() {
+            letterOrder.forEach((key, idx) => {
+                const el = document.getElementById(key);
+                if (!el) return;
+                const fullText = letterTexts[key];
+                if (idx < typingState.sectionIndex || typingState.completed) {
+                    el.textContent = fullText;
+                } else if (idx === typingState.sectionIndex) {
+                    el.textContent = fullText.slice(0, typingState.charIndex);
+                } else {
+                    el.textContent = "";
+                }
+            });
+        }
+
+        function typeSectionFromState(key, speed, sessionId) {
+            const element = document.getElementById(key);
+            const fullText = letterTexts[key];
+
+            return new Promise((resolve) => {
+                if (!element || sessionId !== typingState.sessionId || !typingState.isOpen) {
+                    resolve();
+                    return;
+                }
+
+                typingState.activeResolve = resolve;
+                element.textContent = fullText.slice(0, typingState.charIndex);
+
+                typingState.activeInterval = setInterval(() => {
+                    if (sessionId !== typingState.sessionId || !typingState.isOpen) {
+                        clearInterval(typingState.activeInterval);
+                        typingState.activeInterval = null;
+                        typingState.activeResolve = null;
+                        resolve();
+                        return;
+                    }
+
+                    if (typingState.charIndex < fullText.length) {
+                        typingState.charIndex += 1;
+                        element.textContent = fullText.slice(0, typingState.charIndex);
+                    } else {
+                        clearInterval(typingState.activeInterval);
+                        typingState.activeInterval = null;
+                        typingState.activeResolve = null;
+                        resolve();
+                    }
+                }, speed);
+            });
+        }
+
+        async function runTypingLoop(sessionId) {
+            if (typingState.completed) {
+                syncLetterDomToState();
+                return;
+            }
+
+            typingState.isTyping = true;
+
+            while (
+                typingState.isOpen &&
+                sessionId === typingState.sessionId &&
+                typingState.sectionIndex < letterOrder.length
+            ) {
+                const key = letterOrder[typingState.sectionIndex];
+                await typeSectionFromState(key, letterSpeeds[key], sessionId);
+
+                if (!typingState.isOpen || sessionId !== typingState.sessionId) {
+                    break;
+                }
+
+                typingState.sectionIndex += 1;
+                typingState.charIndex = 0;
+
+                const pause = letterPauses[key] || 0;
+                if (pause > 0 && typingState.sectionIndex < letterOrder.length) {
+                    await new Promise((resolve) => {
+                        typingState.pauseTimer = setTimeout(() => {
+                            typingState.pauseTimer = null;
+                            resolve();
+                        }, pause);
+                    });
+                }
+            }
+
+            if (sessionId === typingState.sessionId && typingState.sectionIndex >= letterOrder.length) {
+                typingState.completed = true;
+            }
+            typingState.isTyping = false;
+        }
+
+        function typeText(element, text, speed = 30) {
+            return new Promise((resolve) => {
+                element.textContent = '';
+                let i = 0;
+                const timer = setInterval(() => {
+                    if (i < text.length) {
+                        element.textContent += text.charAt(i);
+                        i++;
+                    } else {
+                        clearInterval(timer);
+                        resolve();
+                    }
+                }, speed);
+            });
+        }
+
+        function showLetterWithTyping() {
+            if (typingState.isOpen || typingState.isClosing) return;
+
+            const modal = document.getElementById('letterModal');
+            const letterPaper = document.getElementById('letterPaper');
+            const loveMessage = document.getElementById('loveMessage');
+
+            
+            loveMessage.classList.remove('show');
+            if (typingState.loveTimeout) {
+                clearTimeout(typingState.loveTimeout);
+                typingState.loveTimeout = null;
+            }
+
+            clearTypingTimers(true);
+            typingState.sessionId += 1;
+            const sessionId = typingState.sessionId;
+            typingState.isOpen = true;
+
+            syncLetterDomToState();
+
+            letterPaper.classList.remove('letter-exit');
+            modal.style.display = 'block';
+            modal.classList.add('modal-show');
+
+            typingState.openTimer = setTimeout(() => {
+                if (sessionId !== typingState.sessionId || !typingState.isOpen) return;
+                letterPaper.classList.add('letter-entrance');
+            }, 100);
+
+            typingState.startTypingTimer = setTimeout(() => {
+                if (sessionId !== typingState.sessionId || !typingState.isOpen) return;
+                runTypingLoop(sessionId);
+            }, 800);
+        }
+
+        
+        function closeLetter() {
+            if (!typingState.isOpen || typingState.isClosing) return;
+
+            const modal = document.getElementById('letterModal');
+            const letterPaper = document.getElementById('letterPaper');
+            const loveMessage = document.getElementById('loveMessage');
+
+            typingState.isClosing = true;
+            typingState.isOpen = false;
+            typingState.sessionId += 1;
+            clearTypingTimers(true);
+            typingState.isTyping = false;
+
+            letterPaper.classList.add('letter-exit');
+
+            setTimeout(() => {
+                modal.classList.remove('modal-show');
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                    letterPaper.classList.remove('letter-entrance', 'letter-exit');
+                    typingState.isClosing = false;
+
+                    
+                    loveMessage.classList.add('show');
+                    const loveTextEl = document.getElementById('loveText');
+                    loveTextEl.textContent = '';
+                    typeText(loveTextEl, loveMessageText, 100);
+
+                    typingState.loveTimeout = setTimeout(() => {
+                        loveMessage.classList.remove('show');
+                    }, 20000);
+                }, 300);
+            }, 500);
+        }
+
+        
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('notification').classList.add('show');
+
+                setTimeout(() => {
+                    document.getElementById('notification').classList.remove('show');
+                }, 5000);
+            }, 1000);
+        });
+
+        document.querySelector('.notification-close').addEventListener('click', function(e) {
+            e.stopPropagation();
+            document.getElementById('notification').classList.remove('show');
+        });
+
+        document.getElementById('letterContainer').addEventListener('click', function() {
+            document.getElementById('notification').classList.remove('show');
+            showLetterWithTyping();
+        });
+
+        document.getElementById('closeModal').addEventListener('click', function() {
+            closeLetter();
+        });
+
+        document.getElementById('modalOverlay').addEventListener('click', function() {
+            closeLetter();
+        });
+    </script>
+
+    <button onclick="location.href='../pastel-animado/'" class="btn-continuar">Continuar</button>
+    <script>
+        window.addEventListener("load", () => {
+            setTimeout(() => {
+                document.querySelector(".btn-continuar").classList.add("mostrar");
+            }, 40000);
+        });
+    </script>
+</body>
+</html>
