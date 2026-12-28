@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-   <audio id="musica" src="EspacioSideral.mp3" autoplay loop type="audio/mpeg"></audio>
+   <audio id="musica" src="Espacio-Sideral.mp3" autoplay loop type="audio/mpeg"></audio>
   <div id="universo" aria-hidden="true">
     <img id="cielo"     src="cielo.webp"     alt="">
     <img id="galaxia"   src="galaxia.webp"   alt="">
@@ -55,7 +55,7 @@
   <a id="continuar" href="../carta/">Continuar</a>
   <script src="script.js"></script>
   <script>
-    // Los celulares bloquean el sonido automático: la música empieza al primer toque
+    
     addEventListener("pointerup", () => document.getElementById("musica").play(), { once: true });
   </script>
 </body>
