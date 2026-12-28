@@ -1,0 +1,18 @@
+/* ===== Adornos del inicio (no bloquean los toques) ===== */
+html::before, html::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 40; }
+/* Banderines arriba */
+html::before { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20240%2054%27%3E%3Cpath%20d%3D%27M0%204Q120%2040%20240%204%27%20fill%3D%27none%27%20stroke%3D%27%233f1c0d%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M12%208l30%202-16%2028z%27%20fill%3D%27%23f76b3c%27/%3E%3Cpath%20d%3D%27M56%2018l30%202-16%2028z%27%20fill%3D%27%23ffd166%27/%3E%3Cpath%20d%3D%27M104%2022l30%202-16%2028z%27%20fill%3D%27%23ff6b9d%27/%3E%3Cpath%20d%3D%27M152%2019l30%202-16%2028z%27%20fill%3D%27%235ec8f2%27/%3E%3Cpath%20d%3D%27M198%2010l30%202-16%2028z%27%20fill%3D%27%23b28dff%27/%3E%3C/svg%3E") top left / 220px repeat-x; }
+/* Corazones y destellos que suben */
+html::after { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20300%20320%27%3E%3Cpath%20transform%3D%27translate%2820%2030%29%20scale%281%29%27%20d%3D%27M10%2018C-8%206%202-6%2010%203c8-9%2018%203%200%2015z%27%20fill%3D%27%23ff6b9d%27/%3E%3Cpath%20transform%3D%27translate%28210%2090%29%20scale%280.7%29%27%20d%3D%27M10%2018C-8%206%202-6%2010%203c8-9%2018%203%200%2015z%27%20fill%3D%27%23f76b3c%27/%3E%3Cpath%20transform%3D%27translate%2890%20200%29%20scale%280.8%29%27%20d%3D%27M10%2018C-8%206%202-6%2010%203c8-9%2018%203%200%2015z%27%20fill%3D%27%23ff4f81%27/%3E%3Cpath%20transform%3D%27translate%28250%20260%29%20scale%281.1%29%27%20d%3D%27M10%2018C-8%206%202-6%2010%203c8-9%2018%203%200%2015z%27%20fill%3D%27%23ff85c0%27/%3E%3Cpath%20transform%3D%27translate%28150%2050%29%27%20d%3D%27M0-9Q1-1%209%200Q1%201%200%209Q-1%201-9%200Q-1-1%200-9z%27%20fill%3D%27%23fff%27/%3E%3Cpath%20transform%3D%27translate%2840%20150%29%27%20d%3D%27M0-9Q1-1%209%200Q1%201%200%209Q-1%201-9%200Q-1-1%200-9z%27%20fill%3D%27%23ffd166%27/%3E%3Cpath%20transform%3D%27translate%28240%20180%29%27%20d%3D%27M0-9Q1-1%209%200Q1%201%200%209Q-1%201-9%200Q-1-1%200-9z%27%20fill%3D%27%23fff%27/%3E%3Cpath%20transform%3D%27translate%28170%20280%29%27%20d%3D%27M0-9Q1-1%209%200Q1%201%200%209Q-1%201-9%200Q-1-1%200-9z%27%20fill%3D%27%23f7a93c%27/%3E%3C/svg%3E") 0 0 / 300px 320px; opacity: .65; animation: subir 16s linear infinite; }
+@keyframes subir { to { background-position: 0 -320px; } }
+
+/* Celular: título debajo de los banderines y personajes dentro de la pantalla */
+@media (max-width: 600px) {
+  body { width: 100% !important; height: 100dvh !important; }
+  .header-container { margin-top: 40px; }
+  .personajes-fila { width: 100% !important; max-width: 100vw; box-sizing: border-box; justify-content: center !important; gap: 8px !important; padding: 0 8px 80px; }
+  .personajes-fila .tigresa { width: 52vw !important; height: auto !important; margin: 0 !important; }
+  .personajes-fila .boton-coraline { width: 38vw !important; margin: 0 !important; flex: none; }
+  .boton-coraline svg { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html::after { animation: none; } }

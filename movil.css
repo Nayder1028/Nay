@@ -1,0 +1,18 @@
+/* ===== Botón igual en todas las páginas ===== */
+.btn-continuar {
+  box-sizing: border-box; width: auto !important; height: auto !important;
+  bottom: auto !important; padding: 14px 32px !important; white-space: nowrap; z-index: 60 !important;
+}
+@media (max-width: 768px), (max-height: 500px) {
+  /* En celular: abajo y centrado, sin tapar los dibujos */
+  .btn-continuar, .btn-continuar:hover {
+    position: fixed !important; top: auto !important; right: auto !important; left: 50% !important;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+    transform: translateX(-50%) !important;
+  }
+  /* Pastel más grande */
+  .birthday-button { transform: scale(1) !important; }
+  .birthday-button__button { width: 220px !important; height: 92px !important; }
+  .birthday-button__text { font-size: 1.15rem !important; }
+  .birthday-button__cake { width: 265px !important; }
+}
